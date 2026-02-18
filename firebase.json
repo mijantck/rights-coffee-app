@@ -1,0 +1,72 @@
+{
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "hosting": {
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "headers": [
+      {
+        "source": "/downloads/**/*.apk",
+        "headers": [
+          {
+            "key": "Content-Type",
+            "value": "application/vnd.android.package-archive"
+          },
+          {
+            "key": "Content-Disposition",
+            "value": "attachment; filename=\"rights-coffee.apk\""
+          }
+        ]
+      }
+    ],
+    "rewrites": [
+      {
+        "source": "/downloads/**",
+        "destination": "/downloads/index.html"
+      },
+      {
+        "source": "/qr/**",
+        "destination": "/qr/index.html"
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "office-order-bd",
+          "appId": "1:492075166291:android:13acb5dd803d4e35a4f4a6",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "ios": {
+        "default": {
+          "projectId": "office-order-bd",
+          "appId": "1:492075166291:ios:098fc1aaa39350c3a4f4a6",
+          "uploadDebugSymbols": false,
+          "fileOutput": "ios/Runner/GoogleService-Info.plist"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "office-order-bd",
+          "configurations": {
+            "android": "1:492075166291:android:13acb5dd803d4e35a4f4a6",
+            "ios": "1:492075166291:ios:098fc1aaa39350c3a4f4a6",
+            "web": "1:492075166291:web:34fdd8eb9d7e71cda4f4a6"
+          }
+        }
+      }
+    }
+  }
+}
